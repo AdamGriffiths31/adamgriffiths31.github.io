@@ -1,5 +1,6 @@
 :root {
-  --accent: #FF4A1C;
+  /* Dark enough for white text to pass WCAG AA (4.65:1). */
+  --accent: #D63C10;
   --line: 1.5px solid #000;
 }
 
@@ -163,6 +164,7 @@ a { color: inherit; }
   border-bottom: var(--line);
 }
 .section__title {
+  margin: 0;
   font: 800 clamp(20px, 2.4vw, 30px) 'Archivo', sans-serif;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -170,7 +172,7 @@ a { color: inherit; }
 .section__note {
   font: 700 11px 'JetBrains Mono', monospace;
   letter-spacing: 1px;
-  color: #777;
+  color: #666;
   text-transform: uppercase;
 }
 
@@ -213,6 +215,10 @@ a { color: inherit; }
   transition: background .08s, color .08s;
 }
 .card:hover { background: var(--accent); color: #fff; }
+/* Full opacity on hover keeps the small text readable on the accent. */
+.card:hover .card__cat,
+.card:hover .card__blurb { opacity: 1; }
+.card[hidden] { display: none; }
 .card__top {
   display: flex;
   justify-content: space-between;
@@ -294,5 +300,10 @@ a { color: inherit; }
   font: 700 11px 'JetBrains Mono', monospace;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #999;
+  color: #666;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee__track { animation: none; }
 }
