@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Background -->
-  <rect width="32" height="32" rx="4" fill="#0a0a0a"/>
-  
-  <!-- Gradient -->
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  
-  <!-- Simplified AG monogram -->
-  <text x="16" y="23" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="url(#grad)">AG</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#000"/><g fill="#fff"><path transform="translate(4.00 23.05) scale(0.01974)" d="M18 0 202 -700H432L616 0H480L442 -154H192L154 0ZM223 -276H411L326 -617H308Z M902 14Q830 14 771.5 -18.5Q713 -51 678.5 -113.5Q644 -176 644 -266V-434Q644 -569 720.0 -641.5Q796 -714 926 -714Q1055 -714 1125.5 -645.5Q1196 -577 1196 -460V-456H1066V-464Q1066 -501 1050.5 -531.0Q1035 -561 1004.0 -578.5Q973 -596 926 -596Q856 -596 816.0 -553.0Q776 -510 776 -436V-264Q776 -191 816.0 -146.5Q856 -102 928 -102Q1000 -102 1033.0 -140.0Q1066 -178 1066 -236V-246H900V-358H1196V0H1074V-67H1056Q1049 -50 1033.5 -31.0Q1018 -12 987.0 1.0Q956 14 902 14Z"/></g></svg>
