@@ -145,7 +145,7 @@ function renderMarquee() {
   els.marquee.innerHTML = "";
 
   // Two identical segments, each spanning at least the viewport width, with the
-  // stack items spread across it (CSS min-width: 100vw + space-around). The
+  // stack items spread across it (CSS min-width: 100vw + items that grow). The
   // -50% keyframe shifts by exactly one segment, so the list scrolls past once
   // with no item ever appearing twice on screen at the same time.
   for (let i = 0; i < 2; i++) {
@@ -161,20 +161,29 @@ function renderMarquee() {
   }
 }
 
-function renderFilters() {
-  els.filters.innerHTML = "";
+// Buttons are built once and then only updated, so keyboard focus stays on
+// the button the user just pressed.
+function buildFilters() {
   CATEGORIES.forEach((cat) => {
     const btn = document.createElement("button");
-    btn.className = "filter" + (cat === activeFilter ? " is-active" : "");
+    btn.className = "filter";
     btn.type = "button";
     btn.textContent = cat;
-    btn.setAttribute("aria-pressed", String(cat === activeFilter));
+    btn.dataset.cat = cat;
     btn.addEventListener("click", () => {
       if (activeFilter === cat) return;
       activeFilter = cat;
       render();
     });
     els.filters.appendChild(btn);
+  });
+}
+
+function renderFilters() {
+  els.filters.querySelectorAll(".filter").forEach((btn) => {
+    const active = btn.dataset.cat === activeFilter;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
 }
 
@@ -226,17 +235,7 @@ function render() {
   renderCount();
 }
 
-// Smooth scrolling for in-page anchor links.
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", (e) => {
-    const target = document.querySelector(anchor.getAttribute("href"));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  });
-});
-
 els.year.textContent = new Date().getFullYear();
 renderMarquee();
+buildFilters();
 render();
