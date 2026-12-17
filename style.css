@@ -126,12 +126,17 @@ a { color: inherit; }
   display: flex;
   flex-shrink: 0;
   min-width: 100vw;
-  justify-content: space-around;
   align-items: center;
 }
+/* Each item grows equally to spread across a wide screen (like
+   space-around), and the padding keeps items apart when the list is wider
+   than the screen. Growing rather than space-around also stops the first
+   item being cut off on narrow screens. */
 .marquee__seg span {
-  flex-shrink: 0;
+  flex: 1 0 auto;
+  text-align: center;
   white-space: nowrap;
+  padding: 0 24px;
 }
 @keyframes marquee {
   from { transform: translateX(0); }
@@ -139,7 +144,11 @@ a { color: inherit; }
 }
 
 /* SECTION HEADERS */
-.section { border-bottom: var(--line); }
+.section {
+  border-bottom: var(--line);
+  /* Stops in-page links from scrolling the heading under the sticky nav. */
+  scroll-margin-top: 60px;
+}
 .section--contact {
   background: #fff;
   color: #000;
