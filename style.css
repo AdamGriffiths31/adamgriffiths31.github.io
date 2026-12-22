@@ -17,6 +17,27 @@ body {
 
 a { color: inherit; }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+.nav__cta:focus-visible,
+.filter.is-active:focus-visible {
+  outline-color: #000;
+}
+
 /* NAV */
 .nav {
   position: sticky;
@@ -67,6 +88,7 @@ a { color: inherit; }
   color: #fff;
   text-decoration: none;
   padding: 8px 14px;
+  white-space: nowrap;
   transition: background .12s;
 }
 .nav__cta:hover { background: #000; }
@@ -301,6 +323,14 @@ a { color: inherit; }
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #666;
+}
+
+/* 320px-wide phones: keep the hero name and nav on one line. */
+@media (max-width: 340px) {
+  .nav { padding: 0 12px; }
+  .nav__link { padding: 8px 8px; }
+  .nav__cta { margin-left: 4px; padding: 8px 10px; }
+  .hero { padding-left: 16px; padding-right: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
