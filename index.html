@@ -12,6 +12,7 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Fonts -->
@@ -27,7 +28,7 @@
   <body>
     <!-- NAV -->
     <nav class="nav" aria-label="Main navigation">
-      <a href="#top" class="nav__logo" aria-label="Adam Griffiths — home">
+      <a href="#top" class="nav__logo" aria-label="AG, Adam Griffiths — home">
         <span class="nav__mark">AG</span>
       </a>
       <div class="nav__links">
@@ -43,6 +44,7 @@
       </div>
     </nav>
 
+    <main id="main">
     <!-- HERO -->
     <header id="top" class="hero">
       <h1 class="hero__title">Adam<br />Griffiths</h1>
@@ -55,6 +57,7 @@
     </header>
 
     <!-- STACK MARQUEE -->
+    <p class="visually-hidden">Tech stack: Go, C#, Visual Basic, TypeScript, React, GKE, Java, SQL.</p>
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
         <div class="marquee__seg">
@@ -81,9 +84,9 @@
     </div>
 
     <!-- WORK -->
-    <section id="work" class="section">
+    <section id="work" class="section" aria-labelledby="work-heading">
       <div class="section__head">
-        <h2 class="section__title">Selected Work &#8600;</h2>
+        <h2 class="section__title" id="work-heading">Selected Work &#8600;</h2>
         <span class="section__note" id="count">13 Repositories</span>
       </div>
 
@@ -178,7 +181,7 @@
           <span class="card__name">Pulse Board</span>
           <span class="card__blurb">Real-time monitoring and visualization of API performance metrics.</span>
           <div class="card__foot">
-            <span class="card__lang">TypeScript</span>
+            <span class="card__lang">Go</span>
             <span class="card__link">View Code &rarr;</span>
           </div>
         </a>
@@ -190,7 +193,7 @@
           <span class="card__name">MazeMaker</span>
           <span class="card__blurb">Generates and solves mazes with animated visualization of each algorithm.</span>
           <div class="card__foot">
-            <span class="card__lang">TypeScript</span>
+            <span class="card__lang">JavaScript</span>
             <span class="card__link">View Code &rarr;</span>
           </div>
         </a>
@@ -226,7 +229,7 @@
           <span class="card__name">Postman Clone</span>
           <span class="card__blurb">REST API client with request builder, response viewer, history and syntax highlighting.</span>
           <div class="card__foot">
-            <span class="card__lang">TypeScript</span>
+            <span class="card__lang">JavaScript</span>
             <span class="card__link">View Code &rarr;</span>
           </div>
         </a>
@@ -238,7 +241,7 @@
           <span class="card__name">Netflix Clone</span>
           <span class="card__blurb">Streaming app with authentication, video playback and personalized recommendations.</span>
           <div class="card__foot">
-            <span class="card__lang">TypeScript</span>
+            <span class="card__lang">JavaScript</span>
             <span class="card__link">View Code &rarr;</span>
           </div>
         </a>
@@ -258,9 +261,9 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section section--contact">
+    <section id="contact" class="section section--contact" aria-labelledby="contact-heading">
       <div class="section__head">
-        <h2 class="section__title">Get In Touch &#8600;</h2>
+        <h2 class="section__title" id="contact-heading">Get In Touch &#8600;</h2>
       </div>
       <div class="contact">
         <div class="contact__links">
@@ -287,6 +290,7 @@
         >
       </div>
     </section>
+    </main>
 
     <script src="script.js"></script>
   </body>
